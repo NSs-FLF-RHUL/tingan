@@ -11,15 +11,13 @@ from tingan.utils import updates_str
 
 
 def load_config(
-    script: str | None = None, argv: list | None = None
+    argv: list | None = None,
 ) -> argparse.Namespace:
     """
     Load run configuration.
 
     The name of the config (JSON) file should be provided as CL argument
     with flag -i. All other arguments are read from the file.
-
-    :param script: Name of the script that the configuration is to be loaded.
     """
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -34,9 +32,6 @@ def load_config(
     with Path(args.input_file).open() as f:
         t_args = argparse.Namespace()
         t_args.__dict__.update(json.load(f))
-
-    if script == "sim_with_timellm.py":
-        set_fixed_sim_with_timellm_args(t_args)
 
     return parser.parse_args(namespace=t_args, args=[])
 
