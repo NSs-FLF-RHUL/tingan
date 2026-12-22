@@ -16,6 +16,7 @@ from timellm.utils.tools import (
 from tqdm import tqdm
 
 from tingan.inputs.arguments import (
+    interpret_config_file,
     load_config,
     set_fixed_sim_with_timellm_args,
     setting_str_from_args,
@@ -43,8 +44,10 @@ if __name__ == "__main__":
     os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:64"
 
     # Loading configuration
-    args = load_config()
-    set_fixed_sim_with_timellm_args(args)
+    parser = load_config()
+    args = parser.parse_args()
+    args = interpret_config_file(args)
+    args = set_fixed_sim_with_timellm_args(args)
     set_seed(args.seed, set_=args.use_seed)
 
     # Setting up distributed training and accelerator, from Time-LLM original scripts

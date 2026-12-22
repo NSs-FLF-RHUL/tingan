@@ -11,15 +11,16 @@ from tingan.utils import updates_str
 
 
 def load_config(
-    argv: list | None = None,
-) -> argparse.Namespace:
+    parser: argparse.ArgumentParser | None = None,
+) -> argparse.ArgumentParser:
     """
     Load run configuration.
 
     The name of the config (JSON) file should be provided as CL argument
     with flag -i. All other arguments are read from the file.
     """
-    parser = argparse.ArgumentParser()
+    if parser is None:
+        parser = argparse.ArgumentParser()
     parser.add_argument(
         "-i",
         "--input_file",
@@ -28,12 +29,17 @@ def load_config(
         type=str,
         help="Input file",
     )
-    args = parser.parse_args(args=argv)
-    with Path(args.input_file).open() as f:
-        t_args = argparse.Namespace()
-        t_args.__dict__.update(json.load(f))
+    return parser
 
-    return parser.parse_args(namespace=t_args, args=[])
+
+def interpret_config_file(args: argparse.Namespace) -> argparse.Namespace:
+    """Add arguments in input_file to the Namespace."""
+    if not hasattr(args, "input_file"):
+        return args
+    with Path(args.input_file).open() as f:
+        args.__dict__.update(json.load(f))
+
+    return args
 
 
 def gp_config(argv: list | None = None) -> argparse.Namespace:
@@ -84,7 +90,7 @@ def gp_config(argv: list | None = None) -> argparse.Namespace:
     return parser.parse_args(args=argv)
 
 
-def set_fixed_sim_with_timellm_args(args: argparse.Namespace) -> None:
+def set_fixed_sim_with_timellm_args(args: argparse.Namespace) -> argparse.Namespace:
     """
     Set fixed arguments for the sim_with_timellm script.
 
@@ -105,6 +111,8 @@ def set_fixed_sim_with_timellm_args(args: argparse.Namespace) -> None:
     args.percent = 100
     if args.seed is None:
         args.seed = initial_seed() % 2**32
+
+    return args
 
 
 def setting_str_from_args(args: argparse.Namespace) -> str:

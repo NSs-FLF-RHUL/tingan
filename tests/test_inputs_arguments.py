@@ -88,12 +88,12 @@ def test_gp_config_default() -> None:
 
 
 def test_load_config() -> None:
-    tia.load_config(
-        argv=[
-            "--input_file",
-            str(
-                pathlib.Path(__file__).parent.parent.resolve()
-                / "scripts/configs/timellm_config.json"
-            ),
-        ]
-    )
+    parser = tia.load_config()
+    argv = [
+        "--input_file",
+        str(
+            pathlib.Path(__file__).parent.parent.resolve()
+            / "scripts/configs/timellm_config.json"
+        ),
+    ]
+    parser.parse_args(argv)
