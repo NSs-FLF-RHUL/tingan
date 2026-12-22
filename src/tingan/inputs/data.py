@@ -41,7 +41,7 @@ def load_timellm_dataset(
     if args.data_path == "" or not path_data.exists():
         if "JBO" in args.root_path:
             args, td, vd = gp_dataset_for_timellm(args, save_npy=False)
-        if "_gp.csv" in args.data_path:
+        if args.data_path.endswith("_gp.csv"):
             create_fake_gp_dataset(args)
         elif len(args.data_path.split("_")) == 4:
             create_fake_math_dataset(args)
