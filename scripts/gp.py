@@ -1,5 +1,4 @@
 import warnings
-from argparse import ArgumentParser
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -29,6 +28,7 @@ from tingan.gp_rednoise import (
     simulate_noise_from_power_spectrum,
     simulate_power_spectrum,
 )
+from tingan.inputs.arguments import gp_config
 from tingan.plots import plot_kernels, plot_residuals
 
 
@@ -194,49 +194,7 @@ def fit_toas_with_timing_model_and_red_noise(
 if __name__ == "__main__":
     setup_log(level="WARNING")
 
-    parser = ArgumentParser()
-
-    parser.add_argument(
-        "--err",
-        required=False,
-        default=False,
-        type=bool,
-        help="Use TOAs errors in GP fit",
-    )
-    parser.add_argument(
-        "--nu",
-        required=False,
-        default=1.5,
-        type=float,
-        help="Matérn smoothness parameter",
-    )
-    parser.add_argument(
-        "--npred",
-        required=False,
-        default=200,
-        type=int,
-        help="Number of TOA predictions",
-    )
-    parser.add_argument(
-        "--dpred",
-        required=False,
-        default=14,
-        type=float,
-        help="Days between predictions",
-    )
-    parser.add_argument(
-        "--obs", required=False, default="jodrell", type=str, help="Observatory"
-    )
-    parser.add_argument(
-        "--data_path", required=True, type=str, help="Path to data files"
-    )
-    parser.add_argument(
-        "-d",
-        "--display",
-        action="store_true",
-        help="If True, display figures in the GUI interface.",
-    )
-
+    parser = gp_config()
     args = parser.parse_args()
 
     psr_cat = get_catalogue()

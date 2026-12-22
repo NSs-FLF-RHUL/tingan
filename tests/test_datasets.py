@@ -8,6 +8,7 @@ import pytest
 from pint.toa import get_TOAs
 
 from tingan import datasets
+from tingan._tests.fake_data import fake_concatenated_file
 
 
 @pytest.mark.parametrize(
@@ -78,3 +79,17 @@ def test_get_model_from_json(fake_json_par_file: Path) -> None:
     assert m.TNREDGAM.value == -5.1
     assert m.TNREDC.value == 400
     assert m.PHOFF.value == 0
+
+
+def test_split_timpar_diff_len():
+    pathtim = fake_concatenated_file(1, "FORMAT 1")
+    pathpar = fake_concatenated_file(2, "PSRJ")
+    with pytest.raises(ValueError, match="chunks but"):
+        datasets.split_tim_and_par_files(pathtim, pathpar)
+
+
+def test_split_timpar():
+    pathtim = fake_concatenated_file(4, "FORMAT 1")
+    pathpar = fake_concatenated_file(4, "PSRJ")
+    n = datasets.split_tim_and_par_files(pathtim, pathpar)
+    assert n == 4
