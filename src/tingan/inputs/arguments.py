@@ -42,7 +42,7 @@ def interpret_config_file(args: argparse.Namespace) -> argparse.Namespace:
     return args
 
 
-def gp_config(argv: list | None = None) -> argparse.Namespace:
+def gp_config() -> argparse.ArgumentParser:
     """Parse arguments for the gp.py script."""
     parser = argparse.ArgumentParser()
 
@@ -87,7 +87,7 @@ def gp_config(argv: list | None = None) -> argparse.Namespace:
         help="If True, display figures in the GUI interface.",
     )
 
-    return parser.parse_args(args=argv)
+    return parser
 
 
 def set_fixed_sim_with_timellm_args(args: argparse.Namespace) -> argparse.Namespace:

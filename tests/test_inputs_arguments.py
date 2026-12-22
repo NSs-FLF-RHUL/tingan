@@ -56,31 +56,36 @@ def test_setting_str() -> None:
 
 def test_gp_config_no_data_path() -> None:
     argv: list[str] = []
+    parser = tia.gp_config()
     with pytest.raises(SystemExit, match="2"):
-        tia.gp_config(argv)
+        parser.parse_args(argv)
 
 
 def test_gp_config_err_false() -> None:
     argv = ["--data_path", "/test/"]
-    args = tia.gp_config(argv)
+    parser = tia.gp_config()
+    args = parser.parse_args(argv)
     assert not args.err
 
 
 def test_gp_config_err_true() -> None:
     argv = ["--data_path", "/test/", "--err", "True"]
-    args = tia.gp_config(argv)
+    parser = tia.gp_config()
+    args = parser.parse_args(argv)
     assert args.err
 
 
 def test_gp_config_nu_int() -> None:
     argv = ["--data_path", "/test/", "--nu", "2"]
-    args = tia.gp_config(argv)
+    parser = tia.gp_config()
+    args = parser.parse_args(argv)
     assert np.isclose(args.nu, 2.0)
 
 
 def test_gp_config_default() -> None:
     argv = ["--data_path", "/test/"]
-    args = tia.gp_config(argv)
+    parser = tia.gp_config()
+    args = parser.parse_args(argv)
     assert args.nu == 1.5
     assert args.npred == 200
     assert args.dpred == 14

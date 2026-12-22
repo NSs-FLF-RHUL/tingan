@@ -194,7 +194,8 @@ def fit_toas_with_timing_model_and_red_noise(
 if __name__ == "__main__":
     setup_log(level="WARNING")
 
-    args = gp_config()
+    parser = gp_config()
+    args = parser.parse_args()
 
     psr_cat = get_catalogue()
 
