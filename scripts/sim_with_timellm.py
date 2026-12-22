@@ -18,7 +18,7 @@ from tqdm import tqdm
 from tingan.inputs.arguments import (
     interpret_config_file,
     load_config,
-    set_fixed_sim_with_timellm_args,
+    set_default_timellm_args,
     setting_str_from_args,
 )
 from tingan.inputs.data import compute_path_data, load_timellm_dataset
@@ -47,7 +47,7 @@ if __name__ == "__main__":
     parser = load_config()
     args = parser.parse_args()
     args = interpret_config_file(args)
-    args = set_fixed_sim_with_timellm_args(args)
+    args = set_default_timellm_args(args)
     set_seed(args.seed, set_=args.use_seed)
 
     # Setting up distributed training and accelerator, from Time-LLM original scripts

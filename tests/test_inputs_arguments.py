@@ -11,7 +11,7 @@ def test_set_fixed() -> None:
     args = argparse.Namespace()
     args.content = "content"
     args.seed = 0
-    tia.set_fixed_sim_with_timellm_args(args)
+    tia.set_default_timellm_args(args)
     assert args.model == "TimeLLM"
     assert args.data == "Pulsar"
     assert args.llm_dim == 4096

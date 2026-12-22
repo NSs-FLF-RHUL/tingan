@@ -90,25 +90,32 @@ def gp_config() -> argparse.ArgumentParser:
     return parser
 
 
-def set_fixed_sim_with_timellm_args(args: argparse.Namespace) -> argparse.Namespace:
-    """
-    Set fixed arguments for the sim_with_timellm script.
+TIMELLM_DEFAULTS = {
+    "model": "TimeLLM",
+    "data": "Pulsar",
+    "llm_model": "LLAMA",
+    "llm_dim": 4096,
+    "prompt_domain": True,
+    "content": None,
+    "seasonal_patterns": None,
+    "features": "S",
+    "percent": 100,
+    "seed": None,
+}
 
-    These fixed arguments are not arguments, properly speaking, for sim_with_timellm
-    but timellm needs them to be present.
 
-    :param args: run arguments.
-    """
-    args.model = "TimeLLM"
-    args.data = "Pulsar"
-    args.llm_model = "LLAMA"
-    args.llm_dim = 4096
-    args.prompt_domain = True
+def set_default_timellm_args(args: argparse.Namespace) -> argparse.Namespace:
+    """Append default values if they weren't present in the input file."""
+    args.__dict__.update(
+        {
+            timellm_input: timellm_default
+            for timellm_input, timellm_default in TIMELLM_DEFAULTS.items()
+            if not hasattr(args, timellm_input)
+        }
+    )
+
     if args.content is None:
         args.content = load_content(args)
-    args.seasonal_patterns = None
-    args.features = "S"
-    args.percent = 100
     if args.seed is None:
         args.seed = initial_seed() % 2**32
 
